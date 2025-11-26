@@ -1,0 +1,20 @@
+pipeline:
+  name: python-demo
+  description: "Simple Python demo pipeline for tc-cicd"
+
+# 不显式写 stages，使用默认的：
+# stages: [build, test, docs]
+
+lint:
+  - stage: test
+  - image: python:3.11
+  - script:
+      - python -m compileall src
+
+unit-tests:
+  - stage: test
+  - image: python:3.11
+  - needs: [lint]
+  - script:
+      - pip install -r requirements.txt
+      - pytest
